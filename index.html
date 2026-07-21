@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Master Report Aging Generator</title>
+<link rel="stylesheet" href="style.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <h1>📦 Master Report Aging Generator</h1>
+    <p class="subtitle">Upload file <strong>Stock Quant</strong> → data Gramasi, Stock Owner &amp; Aging per Jenis Print otomatis dihasilkan → export ke Excel format Master Report.</p>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="card" id="uploadCard">
+    <h2>1. Upload Stock Quant (.xlsx)</h2>
+    <div class="dropzone" id="dropzone">
+      <input type="file" id="fileInput" accept=".xlsx,.xls" hidden />
+      <div id="dropzoneText">
+        <p><strong>Klik untuk pilih file</strong> atau drag &amp; drop di sini</p>
+        <p class="hint">Format: .xlsx / .xls — kolom wajib: Jenis Print, Gramasi, Stock Owner, Aging, Quantity, Unit of Measure</p>
+      </div>
+    </div>
+    <div id="fileInfo" class="file-info hidden"></div>
+    <div id="uploadError" class="error hidden"></div>
+  </section>
+
+  <section class="card hidden" id="optionsCard">
+    <h2>2. Pengaturan</h2>
+    <div class="options-row">
+      <label class="option">
+        <span>Nilai yang dihitung:</span>
+        <select id="metricSelect">
+          <option value="count">Count of Quantity (jumlah baris/lot)</option>
+          <option value="sum">Sum of Quantity (total qty)</option>
+        </select>
+      </label>
+      <label class="option">
+        <span>Urutkan Jenis Print:</span>
+        <select id="sortSelect">
+          <option value="total_desc">Grand Total terbesar</option>
+          <option value="alpha">Abjad A-Z</option>
+        </select>
+      </label>
+      <div class="option search-option">
+        <span>Cari Jenis Print:</span>
+        <input type="text" id="searchBox" placeholder="mis. disposable, plain dyed ..." />
+      </div>
+    </div>
+    <div class="options-row">
+      <button id="expandAllBtn" class="btn-secondary">Buka Semua</button>
+      <button id="collapseAllBtn" class="btn-secondary">Tutup Semua</button>
+      <div class="spacer"></div>
+      <button id="exportBtn" class="btn-primary">⬇️ Export ke Excel (Master Report)</button>
+    </div>
+  </section>
+
+  <section class="card hidden" id="summaryCard">
+    <h2>Ringkasan</h2>
+    <div id="summaryStats" class="stats-grid"></div>
+  </section>
+
+  <section class="card hidden" id="resultsCard">
+    <h2>3. Data per Jenis Print</h2>
+    <div id="blocksContainer"></div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>Diproses 100% di browser Anda — file tidak dikirim ke server manapun.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
